@@ -64,6 +64,12 @@ button,input{font:inherit;color:inherit}
 .grp{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--emd);margin:14px 4px 2px;padding-top:6px;border-top:1px solid var(--ln)}
 .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;background:var(--card);color:var(--emd);border:1px solid var(--ln)}
 .pill.trd{background:var(--em);color:#fff;border-color:var(--em)}
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ci{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}.ci em{font-style:normal;font-size:12px}
+.cu{display:flex;align-items:center;gap:8px}.cu b{font-size:13px;color:var(--mut);font-weight:600;min-width:48px}
+.ci input,.ci select{min-height:44px;font:inherit;font-size:17px;padding:8px 10px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ci input:focus,.ci select:focus{outline:2px solid var(--em);border-color:var(--em)}
+.cres{margin-top:14px;background:var(--card);border-radius:12px;padding:8px 12px}.cv{font-size:20px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141c24">
@@ -88,14 +94,15 @@ button,input{font:inherit;color:inherit}
 <header class="top">
   <h1>RadyoTek</h1>
   <input id="q" class="q" type="search" placeholder="Ara" aria-label="Tetkik ara" autocomplete="off">
-  <nav class="snav" aria-label="Modalite"><a href="#m-grafi">Grafi</a><a href="#m-bt">BT</a><a href="#m-mr">MR</a></nav>
+  <nav class="snav" aria-label="Modalite"><a href="#m-grafi">Grafi</a><a href="#m-bt">BT</a><a href="#m-mr">MR</a><a href="#m-hesap">Hesap</a></nav>
   <div class="tabs" role="group" aria-label="Modalite">
     <button data-m="grafi" aria-pressed="true">Grafi</button>
     <button data-m="bt" aria-pressed="false">BT</button>
     <button data-m="mr" aria-pressed="false">MR</button>
+    <button data-m="hesap" aria-pressed="false">Hesap</button>
   </div>
 </header>
-<div class="warn">Eğitim prototipi, v0.2</div>
+<div class="warn">Eğitim prototipi, v0.3</div>
 
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -679,6 +686,32 @@ body:not(.js) .tabs,body:not(.js) .q,body:not(.js) main{display:none}.js #static
   <div class="grid2"><section class="sec " id="mr-sakroiliak-s-kalite"><h3>Görüntü kalite kriterleri</h3><ul><li>Eklem boşluğu ve subkondral kemik iliği her iki yanda simetrik.</li></ul></section><section class="sec alarm" id="mr-sakroiliak-s-hata"><h3>Sık yapılan hatalar</h3><ul><li>Planların S1 platosuna göre kurulmaması: eklem boşluğu oblik görünür.</li></ul></section></div>
   <section class="sec " id="mr-sakroiliak-s-kurum"><h3>Kurum protokolü</h3><div class="inst"><span class="st">Onay bekliyor</span><p style="margin:4px 0 0">Trakya Üniversitesi Radyoloji AD'nin cihaza özgü değerleri ve notları buraya girilecek. Girilip onaylandıktan sonra, TRD ve literatür değerinden farklı olan her satır burada ayrıca gösterilir.</p></div></section>
   <section class="sec " id="mr-sakroiliak-s-kaynak"><h3>Kaynaklar</h3><p class="src">TRD MRG ve BT İnceleme Standartları 2018 · Sakroiliak eklem MRG, s. 114–115</p><p class="src">TRD standartları asgari ve bağlayıcı olmayan standartlardır; cihaz ve klinik duruma göre radyolog değiştirebilir.</p></section><p><a class="up" href="#m-mr">↑ MR listesi</a></p></div></details>
+<h2 class="mh" id="m-hesap">Hesap</h2>
+<details class="ex" id="hesap-adrenal"><summary><b>Adrenal washout (BT)</b><span>Abdomen · Kontrastsız, portal venöz (60–75 s) ve geç faz (10–15 dk) HU değerlerinden mutlak ve göreceli washout.</span></summary><div class="exb">
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid"><label class="ci"><span>Kontrastsız</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="pre"><b>HU</b></span></label><label class="ci"><span>Portal venöz (60–75 s)</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="pv"><b>HU</b></span></label><label class="ci"><span>Geç faz (10–15 dk)</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="del"><b>HU</b></span></label></div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3><ul><li>Mutlak washout = (portal venöz − geç) / (portal venöz − kontrastsız) × 100</li><li>Göreceli washout = (portal venöz − geç) / portal venöz × 100</li></ul></section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3><ul><li>Mutlak ≥ %60 veya göreceli ≥ %40 adenom lehine kabul edilir.</li><li>Feokromositoma ve hipervasküler metastazlar (RCC, HCC) da washout gösterebilir.</li><li>Nekroz veya kanama içeren heterojen lezyonlarda kullanılmaz.</li><li>ROI lezyonun büyük kısmını kapsamalı; her fazda aynı kV kullanılmalı.</li></ul></section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">Radiopaedia: Adrenal washout · Patel J ve ark. AJR 2013;201:122–7 · Nandra G ve ark. RadioGraphics 2020;40:1041–60</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section><p><a class="up" href="#m-hesap">↑ Hesap listesi</a></p></div></details>
+<details class="ex" id="hesap-kimyasal"><summary><b>Kimyasal kayma sinyal kaybı (MR)</b><span>Abdomen · In-phase ve opposed-phase sinyal yoğunluğundan sinyal kaybı yüzdesi (sinyal yoğunluk indeksi).</span></summary><div class="exb">
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid"><label class="ci"><span>In-phase sinyal (ROI)</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="ip"><b>a.u.</b></span></label><label class="ci"><span>Opposed-phase sinyal (ROI)</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="op"><b>a.u.</b></span></label></div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3><ul><li>Sinyal kaybı (%) = (in-phase − opposed-phase) / in-phase × 100</li></ul></section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3><ul><li>Opposed-phase görüntüde sinyal kaybı voksel içi yağı gösterir (adrenal adenom, hepatosteatoz).</li><li>Eşik değerler çalışmalara ve alan gücüne göre değişir; sonuç radyoloğun değerlendirmesiyle yorumlanmalıdır.</li><li>ROI aynı konumda ve aynı büyüklükte çizilmelidir; in-phase TE opposed-phase TE'den uzunsa T2* etkisi hesaba katılmalıdır.</li></ul></section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">Shetty AS ve ark. RadioGraphics 2019;39:52–72 · Cassidy FH ve ark. RadioGraphics 2009;29:231–60</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section><p><a class="up" href="#m-hesap">↑ Hesap listesi</a></p></div></details>
+<details class="ex" id="hesap-prostat"><summary><b>Prostat hacmi ve PSA dansitesi</b><span>Pelvis · Elipsoid formülü (× 0,52) ile prostat hacmi; PSA girilirse PSA dansitesi.</span></summary><div class="exb">
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid"><label class="ci"><span>Ön-arka (AP), mid-sagital</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="ap"><b>mm</b></span></label><label class="ci"><span>Transvers (genişlik), aksiyel</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="tr"><b>mm</b></span></label><label class="ci"><span>Kranio-kaudal (uzunluk), mid-sagital</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="cc"><b>mm</b></span></label><label class="ci"><span>PSA (isteğe bağlı) <em>(isteğe bağlı)</em></span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="psa" data-opt="1"><b>ng/mL</b></span></label></div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3><ul><li>Hacim (mL) = AP × transvers × kranio-kaudal (cm) × 0,52</li><li>PSA dansitesi = PSA / hacim</li></ul></section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3><ul><li>PI-RADS v2.1: uzunluk ve AP mid-sagital, genişlik aksiyel kesitte ölçülür.</li><li>PSA dansitesi biyopsi kararında, özellikle PI-RADS 3 lezyonlarda yardımcı bir parametredir; tek başına karar ölçütü değildir.</li></ul></section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">Gündoğdu E, Emekli E. Diagn Interv Radiol 2021;27:15–9 · Girometti R ve ark. BJR 2021 (PSA dansitesi eşikleri) · RCR audit: PI-RADS v2.1 raporlama</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section><p><a class="up" href="#m-hesap">↑ Hesap listesi</a></p></div></details>
+<details class="ex" id="hesap-elipsoid"><summary><b>Elipsoid hacim (genel)</b><span>Genel · Üç dik çaptan lezyon veya organ hacmi (× 0,52).</span></summary><div class="exb">
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid"><label class="ci"><span>Çap 1</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="a"><b>mm</b></span></label><label class="ci"><span>Çap 2</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="b"><b>mm</b></span></label><label class="ci"><span>Çap 3</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="c"><b>mm</b></span></label></div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3><ul><li>Hacim (mL) = a × b × c (cm) × 0,52  (0,52 ≈ π/6)</li></ul></section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3><ul><li>Çaplar birbirine dik üç eksende ölçülmelidir.</li><li>Düzensiz şekilli lezyonlarda hacmi yanlış tahmin eder; segmentasyon daha doğrudur.</li></ul></section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">Elipsoid hacim formülü (π/6 × a × b × c)</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section><p><a class="up" href="#m-hesap">↑ Hesap listesi</a></p></div></details>
+<details class="ex" id="hesap-doz"><summary><b>BT efektif doz tahmini (DLP)</b><span>Radyasyon · Cihazın verdiği DLP ve bölgeye özgü k katsayısı ile yaklaşık efektif doz.</span></summary><div class="exb">
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid"><label class="ci"><span>DLP (cihaz raporu)</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="dlp"><b>mGy·cm</b></span></label><label class="ci"><span>Bölge (erişkin)</span><select data-k="k"><option value="0.0021">Baş (k = 0,0021)</option><option value="0.018">Gövde: toraks, abdomen (k = 0,018)</option></select></label></div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3><ul><li>E (mSv) = k × DLP (mGy·cm)</li></ul></section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3><ul><li>Bu bir popülasyon tahminidir; tek bir hastanın gerçek dozu değildir.</li><li>k katsayısı vücut bölgesine, hasta boyutuna ve kV'ye göre değişir; gövdede 80 kV'den 140 kV'ye çıkıldığında oran yaklaşık %25 artar.</li><li>Pediatrik hastalarda yaşa özgü katsayılar kullanılmalıdır.</li></ul></section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">Huda W ve ark. Radiology 2008;248:995–1003 (baş 2,2, gövde 18 µSv/mGy·cm, 120 kV) · ICRP 60 tabanlı erişkin baş katsayısı 0,0021</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section><p><a class="up" href="#m-hesap">↑ Hesap listesi</a></p></div></details>
 </div>
 <main class="wrap">
   <nav class="list" id="list" aria-label="Tetkikler"></nav>
@@ -1354,11 +1387,67 @@ function figure(x){
   return x.mod==='grafi'?figGrafi(x.fig.kind):figCT({...x.fig,mod:x.mod});
 }
 
+/* ---------- Hesaplama modülü ---------- */
+const f1=(x,d=1)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'—';
+const CALC=[
+{id:'hesap-adrenal',mod:'hesap',ad:'Adrenal washout (BT)',bolge:'Abdomen',src:'lit',
+ kisa:'Kontrastsız, portal venöz (60–75 s) ve geç faz (10–15 dk) HU değerlerinden mutlak ve göreceli washout.',
+ inputs:[{k:'pre',lab:'Kontrastsız',unit:'HU'},{k:'pv',lab:'Portal venöz (60–75 s)',unit:'HU'},{k:'del',lab:'Geç faz (10–15 dk)',unit:'HU'}],
+ calc:v=>{const a=100*(v.pv-v.del)/(v.pv-v.pre),r=100*(v.pv-v.del)/v.pv;
+   return [['Mutlak washout',f1(a)+' %',a>=60?'≥ %60: adenom lehine':'< %60'],['Göreceli washout',f1(r)+' %',r>=40?'≥ %40: adenom lehine':'< %40'],['Kontrastsız dansite',f1(v.pre,0)+' HU',v.pre<=10?'≤ 10 HU: lipidden zengin adenom lehine; washout gerekmeyebilir':'']]},
+ formul:['Mutlak washout = (portal venöz − geç) / (portal venöz − kontrastsız) × 100','Göreceli washout = (portal venöz − geç) / portal venöz × 100'],
+ yorum:['Mutlak ≥ %60 veya göreceli ≥ %40 adenom lehine kabul edilir.','Feokromositoma ve hipervasküler metastazlar (RCC, HCC) da washout gösterebilir.','Nekroz veya kanama içeren heterojen lezyonlarda kullanılmaz.','ROI lezyonun büyük kısmını kapsamalı; her fazda aynı kV kullanılmalı.'],
+ kaynak:['Radiopaedia: Adrenal washout','Patel J ve ark. AJR 2013;201:122–7','Nandra G ve ark. RadioGraphics 2020;40:1041–60']},
+{id:'hesap-prostat',mod:'hesap',ad:'Prostat hacmi ve PSA dansitesi',bolge:'Pelvis',src:'lit',
+ kisa:'Elipsoid formülü (× 0,52) ile prostat hacmi; PSA girilirse PSA dansitesi.',
+ inputs:[{k:'ap',lab:'Ön-arka (AP), mid-sagital',unit:'mm'},{k:'tr',lab:'Transvers (genişlik), aksiyel',unit:'mm'},{k:'cc',lab:'Kranio-kaudal (uzunluk), mid-sagital',unit:'mm'},{k:'psa',lab:'PSA (isteğe bağlı)',unit:'ng/mL',opt:true}],
+ calc:v=>{const V=v.ap*v.tr*v.cc*0.52/1000,out=[['Prostat hacmi',f1(V)+' mL','']];
+   if(Number.isFinite(v.psa)&&V>0)out.push(['PSA dansitesi',f1(v.psa/V,2)+' ng/mL/mL','Çalışmalarda 0,10 / 0,15 / 0,20 eşikleri kullanılmıştır']);return out},
+ formul:['Hacim (mL) = AP × transvers × kranio-kaudal (cm) × 0,52','PSA dansitesi = PSA / hacim'],
+ yorum:['PI-RADS v2.1: uzunluk ve AP mid-sagital, genişlik aksiyel kesitte ölçülür.','PSA dansitesi biyopsi kararında, özellikle PI-RADS 3 lezyonlarda yardımcı bir parametredir; tek başına karar ölçütü değildir.'],
+ kaynak:['Gündoğdu E, Emekli E. Diagn Interv Radiol 2021;27:15–9','Girometti R ve ark. BJR 2021 (PSA dansitesi eşikleri)','RCR audit: PI-RADS v2.1 raporlama']},
+{id:'hesap-elipsoid',mod:'hesap',ad:'Elipsoid hacim (genel)',bolge:'Genel',src:'lit',
+ kisa:'Üç dik çaptan lezyon veya organ hacmi (× 0,52).',
+ inputs:[{k:'a',lab:'Çap 1',unit:'mm'},{k:'b',lab:'Çap 2',unit:'mm'},{k:'c',lab:'Çap 3',unit:'mm'}],
+ calc:v=>{const V=v.a*v.b*v.c*0.52/1000;return [['Hacim',f1(V,1)+' mL','']]},
+ formul:['Hacim (mL) = a × b × c (cm) × 0,52  (0,52 ≈ π/6)'],
+ yorum:['Çaplar birbirine dik üç eksende ölçülmelidir.','Düzensiz şekilli lezyonlarda hacmi yanlış tahmin eder; segmentasyon daha doğrudur.'],
+ kaynak:['Elipsoid hacim formülü (π/6 × a × b × c)']},
+{id:'hesap-kimyasal',mod:'hesap',ad:'Kimyasal kayma sinyal kaybı (MR)',bolge:'Abdomen',src:'lit',
+ kisa:'In-phase ve opposed-phase sinyal yoğunluğundan sinyal kaybı yüzdesi (sinyal yoğunluk indeksi).',
+ inputs:[{k:'ip',lab:'In-phase sinyal (ROI)',unit:'a.u.'},{k:'op',lab:'Opposed-phase sinyal (ROI)',unit:'a.u.'}],
+ calc:v=>{const s=100*(v.ip-v.op)/v.ip;return [['Sinyal kaybı',f1(s)+' %','']]},
+ formul:['Sinyal kaybı (%) = (in-phase − opposed-phase) / in-phase × 100'],
+ yorum:['Opposed-phase görüntüde sinyal kaybı voksel içi yağı gösterir (adrenal adenom, hepatosteatoz).','Eşik değerler çalışmalara ve alan gücüne göre değişir; sonuç radyoloğun değerlendirmesiyle yorumlanmalıdır.','ROI aynı konumda ve aynı büyüklükte çizilmelidir; in-phase TE opposed-phase TE\'den uzunsa T2* etkisi hesaba katılmalıdır.'],
+ kaynak:['Shetty AS ve ark. RadioGraphics 2019;39:52–72','Cassidy FH ve ark. RadioGraphics 2009;29:231–60']},
+{id:'hesap-doz',mod:'hesap',ad:'BT efektif doz tahmini (DLP)',bolge:'Radyasyon',src:'lit',
+ kisa:'Cihazın verdiği DLP ve bölgeye özgü k katsayısı ile yaklaşık efektif doz.',
+ inputs:[{k:'dlp',lab:'DLP (cihaz raporu)',unit:'mGy·cm'},{k:'k',lab:'Bölge (erişkin)',sel:[['0.0021','Baş (k = 0,0021)'],['0.018','Gövde: toraks, abdomen (k = 0,018)']]}],
+ calc:v=>{const E=v.dlp*v.k;return [['Efektif doz (yaklaşık)',f1(E,2)+' mSv',''],['Kullanılan k',String(v.k).replace('.',',')+' mSv/(mGy·cm)','']]},
+ formul:['E (mSv) = k × DLP (mGy·cm)'],
+ yorum:['Bu bir popülasyon tahminidir; tek bir hastanın gerçek dozu değildir.','k katsayısı vücut bölgesine, hasta boyutuna ve kV\'ye göre değişir; gövdede 80 kV\'den 140 kV\'ye çıkıldığında oran yaklaşık %25 artar.','Pediatrik hastalarda yaşa özgü katsayılar kullanılmalıdır.'],
+ kaynak:['Huda W ve ark. Radiology 2008;248:995–1003 (baş 2,2, gövde 18 µSv/mGy·cm, 120 kV)','ICRP 60 tabanlı erişkin baş katsayısı 0,0021']}
+];
+function showCalc(x){
+  const inp=x.inputs.map(i=>i.sel?`<label class="ci"><span>${esc(i.lab)}</span><select data-k="${i.k}">${i.sel.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select></label>`
+    :`<label class="ci"><span>${esc(i.lab)}${i.opt?' <em>(isteğe bağlı)</em>':''}</span><span class="cu"><input type="number" inputmode="decimal" step="any" data-k="${i.k}"${i.opt?' data-opt="1"':''}><b>${esc(i.unit)}</b></span></label>`).join('');
+  $('doc').innerHTML=`<button class="back" id="back">← Hesaplama listesi</button><p class="kick">Hesap · ${esc(x.bolge)}</p><h2>${esc(x.ad)}</h2><p class="sum">${esc(x.kisa)}</p>
+  <section class="sec calc"><h3>Değerler</h3><div class="cgrid">${inp}</div><div class="cres" id="cres" aria-live="polite"><p class="src">Değerleri girin; sonuç burada görünür.</p></div></section>
+  <section class="sec"><h3>Formül</h3>${ul(x.formul)}</section>
+  <section class="sec"><h3>Yorum ve dikkat edilecekler</h3>${ul(x.yorum)}</section>
+  <section class="sec"><h3>Kaynaklar</h3><p class="src">${x.kaynak.map(esc).join(' · ')}</p><p class="src">Eğitim amaçlıdır; sonuç klinik karar yerine geçmez, yorum sorumlu radyoloğa aittir.</p></section>`;
+  document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-current',b.dataset.id===x.id));
+  const run=()=>{const v={};let ok=true;
+    $('doc').querySelectorAll('[data-k]').forEach(e=>{const n=parseFloat(String(e.value).replace(',','.'));v[e.dataset.k]=n;if(!Number.isFinite(n)&&!e.dataset.opt)ok=false});
+    $('cres').innerHTML=ok?'<table class="kv">'+x.calc(v).map(r=>`<tr><td>${esc(r[0])}</td><td><b class="cv">${esc(r[1])}</b>${r[2]?`<br><span class="src">${esc(r[2])}</span>`:''}</td></tr>`).join('')+'</table>':'<p class="src">Değerleri girin; sonuç burada görünür.</p>'};
+  $('doc').querySelectorAll('[data-k]').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+}
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
-const NAMES={grafi:'Grafi',bt:'BT',mr:'MR'};
-const D=ALL;
+const NAMES={grafi:'Grafi',bt:'BT',mr:'MR',hesap:'Hesap'};
+const D=[...ALL,...CALC];
 let mod='grafi',q='',cur=null;
 try{const m=localStorage.getItem('rt-mod');if(NAMES[m])mod=m}catch(e){}
 const pill=x=>x.src==='trd'?'<span class="pill trd">TRD 2018</span>':'<span class="pill">Literatür</span>';
@@ -1366,7 +1455,7 @@ function list(){
   const nq=norm(q.trim());
   const rows=nq?D.filter(x=>norm(x.ad+' '+x.bolge+' '+x.kisa+' '+NAMES[x.mod]).includes(nq)):D.filter(x=>x.mod===mod);
   const item=x=>`<button class="it" data-id="${x.id}" aria-current="${!!cur&&cur.id===x.id}"><b>${nq?`<span class="md">${NAMES[x.mod]}</span>`:''}${esc(x.ad)}${pill(x)}</b><span>${esc(x.bolge)} · ${esc(x.kisa)}</span></button>`;
-  let h=`<p class="cnt">${nq?rows.length+' sonuç':NAMES[mod]+' · '+rows.length+' tetkik'}</p>`;
+  let h=`<p class="cnt">${nq?rows.length+' sonuç':NAMES[mod]+' · '+rows.length+(mod==='hesap'?' hesaplama':' tetkik')}</p>`;
   if(!rows.length)h+='<p class="empty">Bu adla bir tetkik yok. Eklenmesini istediğiniz tetkiki not edin.</p>';
   else if(nq)h+=rows.map(item).join('');
   else{const g=[];rows.forEach(x=>{let e=g.find(a=>a.n===x.bolge);if(!e)g.push(e={n:x.bolge,r:[]});e.r.push(x)});h+=g.map(e=>`<div class="grp">${esc(e.n)}</div>`+e.r.map(item).join('')).join('')}
@@ -1379,7 +1468,7 @@ const fmt1=t=>t===0?'0 s':t>=180?(t%60===0?(t/60)+' dk':(t/60).toFixed(1).replac
 const fmt=f=>f.a===f.b?fmt1(f.a):fmt1(f.a).replace(' s','')+'–'+fmt1(f.b);
 
 function show(x){
-  cur=x;const kontr=!!x.kontrast,faz=x.fazlar&&x.fazlar.length;
+  cur=x;if(x.mod==='hesap'){showCalc(x);return}const kontr=!!x.kontrast,faz=x.fazlar&&x.fazlar.length;
   const fg=figure(x);
   const j=[['hazirlik','Hazırlık'],['pozisyon','Pozisyon'],['merkez',x.mod==='mr'?'Planlama':'Merkezleme'],['param',x.mod==='mr'?'Sekanslar':'Parametreler']];
   if(kontr)j.push(['kontrast','Kontrast']);if(faz)j.push(['faz','Faz zamanlaması']);if(x.ozel)j.push(['ozel','Endikasyon notları']);j.push(['kalite','Kalite ve hatalar'],['kurum','Kurum protokolü']);
@@ -1430,8 +1519,8 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)ret
 $('doc').addEventListener('click',e=>{if(e.target.closest('#back')){document.body.classList.remove('det');scrollTo(0,0);return}const a=e.target.closest('[data-j]');if(!a)return;e.preventDefault();$(a.dataset.j).scrollIntoView({behavior:'smooth'})});
 addEventListener('hashchange',()=>{const x=D.find(d=>d.id===location.hash.slice(1));if(x)document.body.classList.add('det');if(x&&(!cur||x.id!==cur.id)){setMod(x.mod,false);show(x);list()}});
 document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mod));
-const nT=D.filter(x=>x.src==='trd').length;
-$('foot').textContent=`RadyoTek v0.2 · ${D.length} tetkik (${D.filter(x=>x.mod==='grafi').length} grafi, ${D.filter(x=>x.mod==='bt').length} BT, ${D.filter(x=>x.mod==='mr').length} MR) · ${nT} tetkik TRD 2018 standartlarından, diğerleri literatürden · Kurum protokolü alanları onaylandıkça doldurulacaktır.`;
+const nT=ALL.filter(x=>x.src==='trd').length;
+$('foot').textContent=`RadyoTek v0.3 · ${ALL.length} tetkik (${D.filter(x=>x.mod==='grafi').length} grafi, ${D.filter(x=>x.mod==='bt').length} BT, ${D.filter(x=>x.mod==='mr').length} MR) ve ${CALC.length} hesaplama · ${nT} tetkik TRD 2018 standartlarından, diğerleri literatürden · Kurum protokolü alanları onaylandıkça doldurulacaktır.`;
 route();
 
 }
